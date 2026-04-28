@@ -212,392 +212,1479 @@
       }
 
       /* =========================================================
-         PALETTES
+         11 & 12 — REALISTIC SITE PREVIEW (full sections + image recolor)
+         These two variants reflect the actual home.html — video hero,
+         dark hero-CTA, ticker, products carousel w/ badges, shop,
+         4-card blog grid, newsletter, digest+supporters split.
+         Plus a swapped hash-tint palette and hue-rotate on real
+         post images to preview the recolored illustrations.
          ========================================================= */
 
-      /* 0 — current (reference) */
-      .v-current {
-        --bg: #f8f5f0; --card: #ffffff; --ink: #1a1816;
-        --muted: #9a948c; --border: #d8d4ce;
-        --accent: #bf4a24; --accent-ink: #f8f5f0;
+      /* Shared realistic-mock body styling */
+      .mock-real {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .mock-real a { color: inherit; text-decoration: none; }
+
+      /* Header */
+      .mock-real .rh-header {
+        display: flex; align-items: center; gap: 32px;
+        padding: 14px 28px;
+        border-bottom: 1px solid var(--border);
+      }
+      .mock-real .rh-logo {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .mock-real .rh-nav { display: flex; gap: 22px; flex: 1; }
+      .mock-real .rh-nav a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .mock-real .rh-theme-toggle {
+        width: 28px; height: 28px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
       }
 
-      /* 1 — Manila + navy */
-      .v-manila {
-        --bg: #ece2c8; --card: #f4ecd6; --ink: #15140f;
-        --muted: #7a7464; --border: #c9bfa3;
-        --accent: #1d2d4a; --accent-ink: #ece2c8;
+      /* Video hero placeholder */
+      .mock-real .rh-video {
+        height: 320px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--ink) 100%);
+        display: flex; align-items: center; justify-content: center;
+        color: rgba(255,255,255,0.6);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        position: relative;
+      }
+      .mock-real .rh-video::before {
+        content: "▶";
+        position: absolute;
+        font-size: 80px;
+        opacity: 0.15;
+        font-family: sans-serif;
       }
 
-      /* 2 — Library green */
-      .v-library {
-        --bg: #ede5d2; --card: #f6efde; --ink: #181614;
-        --muted: #807866; --border: #cdc4ad;
-        --accent: #1c3a2c; --accent-ink: #ede5d2;
+      /* Hero CTA dark panel */
+      .mock-real .rh-cta {
+        background: var(--ink);
+        color: var(--bg);
+        padding: 48px 36px;
+      }
+      .mock-real .rh-cta-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+        display: block;
+      }
+      .mock-real .rh-cta-body {
+        font-family: "Outfit", sans-serif;
+        font-weight: 500;
+        font-size: 22px;
+        line-height: 1.35;
+        max-width: 760px;
+        letter-spacing: -0.01em;
+        margin-bottom: 24px;
+      }
+      .mock-real .rh-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .mock-real .rh-cta-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding: 12px 22px;
+        border: 1px solid var(--bg);
+      }
+      .mock-real .rh-cta-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .mock-real .rh-cta-btn--secondary { background: transparent; color: var(--bg); }
+
+      /* Agent ticker */
+      .mock-real .rh-ticker {
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .mock-real .rh-ticker span { padding: 0 24px; }
+      .mock-real .rh-ticker .rh-ticker-tag { color: var(--accent); font-weight: 600; }
+
+      /* Section header */
+      .mock-real .rh-section { padding: 36px 28px; border-top: 1px solid var(--border); }
+      .mock-real .rh-section-header {
+        display: flex; justify-content: space-between; align-items: baseline;
+        margin-bottom: 22px;
+      }
+      .mock-real .rh-section-header h2 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .mock-real .rh-section-header a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
       }
 
-      /* 3 — Field notebook + oxblood */
-      .v-notebook {
-        --bg: #f0eada; --card: #f8f3e3; --ink: #15130f;
-        --muted: #857d6a; --border: #d4ccb4;
-        --accent: #6b1f1f; --accent-ink: #f0eada;
+      /* Cards (shared) */
+      .mock-real .rh-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 0;
+        overflow: hidden;
+      }
+      .mock-real .rh-card-image {
+        aspect-ratio: 1;
+        position: relative;
+        overflow: hidden;
+        background: var(--card-color);
+      }
+      .mock-real .rh-card-image img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .mock-real .rh-card-tint {
+        position: absolute; inset: 0;
+        background: var(--card-color);
+        mix-blend-mode: multiply;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+      .mock-real .rh-card:hover .rh-card-tint { opacity: 0.4; }
+      .mock-real .rh-card-info { padding: 14px 16px; }
+      .mock-real .rh-card-type {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .mock-real .rh-card-info h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+      .mock-real .rh-card-excerpt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.4;
+        margin-top: 8px;
+      }
+      .mock-real .rh-card-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 10px;
+        display: block;
       }
 
-      /* 4 — Pure letterpress (no color accent) */
-      .v-letterpress {
-        --bg: #f2ead4; --card: #faf3dd; --ink: #14120c;
-        --muted: #8a8270; --border: #d3c9ad;
-        --accent: #14120c; --accent-ink: #f2ead4;
+      /* Badges */
+      .mock-real .rh-badges {
+        position: absolute;
+        bottom: 12px; left: 12px;
+        display: flex; gap: 6px; z-index: 2;
+      }
+      .mock-real .rh-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding: 4px 8px;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+      }
+      .mock-real .rh-badge--skill { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .mock-real .rh-badge--tool { background: var(--card-2); color: var(--ink); border-color: var(--ink); }
+      .mock-real .rh-badge--platform { background: var(--card-3); color: var(--ink); border-color: var(--ink); }
+      .mock-real .rh-badge--live::before { content: "● "; color: var(--card-4); }
+      .mock-real .rh-badge--beta::before { content: "● "; color: var(--card-2); }
+      .mock-real .rh-badge--alpha::before { content: "● "; color: var(--card-5); }
+
+      /* Products carousel (horizontal) */
+      .mock-real .rh-products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
       }
 
-      /* 5 — Workshop blueprint */
-      .v-workshop {
-        --bg: #ebdfc0; --card: #f3e8c8; --ink: #1c1814;
-        --muted: #7a715a; --border: #c5b893;
-        --accent: #1a3a8a; --accent-ink: #ebdfc0;
+      /* Shop grid (2 wide) */
+      .mock-real .rh-shop {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .mock-real .rh-shop-price {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        margin-top: 8px;
+        display: block;
       }
 
-      /* 6 — Riso zine + magenta */
-      .v-riso {
-        --bg: #f3eada; --card: #faf2e0; --ink: #232020;
-        --muted: #8a8170; --border: #d3c9b3;
-        --accent: #d63f7a; --accent-ink: #f3eada;
+      /* Blog 4-card grid */
+      .mock-real .rh-blog {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
 
-      /* 7 — Almanac teal */
-      .v-almanac {
-        --bg: #ece2cc; --card: #f4ebd5; --ink: #18171a;
-        --muted: #7e7660; --border: #cdc09f;
-        --accent: #1d4548; --accent-ink: #ece2cc;
+      /* Newsletter */
+      .mock-real .rh-newsletter {
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 48px 36px;
+        text-align: center;
+      }
+      .mock-real .rh-newsletter h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+        margin-bottom: 8px;
+      }
+      .mock-real .rh-newsletter p { opacity: 0.85; max-width: 540px; margin: 0 auto 20px; font-size: 14px; }
+      .mock-real .rh-newsletter form {
+        display: flex; gap: 8px; justify-content: center; max-width: 480px; margin: 0 auto;
+      }
+      .mock-real .rh-newsletter input {
+        flex: 1; padding: 12px 16px;
+        background: var(--accent-ink); color: var(--accent);
+        border: 1px solid var(--accent-ink);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+      }
+      .mock-real .rh-newsletter button {
+        padding: 12px 22px;
+        background: var(--ink); color: var(--bg);
+        border: 1px solid var(--ink);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
       }
 
-      /* 8 — Mustard primary */
-      .v-mustard {
-        --bg: #f0e6cc; --card: #f9efd5; --ink: #181612;
-        --muted: #847b62; --border: #d2c4a2;
-        --accent: #b8941e; --accent-ink: #181612;
+      /* Digest + Supporters split */
+      .mock-real .rh-split {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+      }
+      .mock-real .rh-digest-list {
+        list-style: none;
+      }
+      .mock-real .rh-digest-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 120px 1fr 80px;
+        gap: 16px;
+        align-items: baseline;
+      }
+      .mock-real .rh-digest-list .src {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .mock-real .rh-digest-list .title { font-size: 14px; font-weight: 500; }
+      .mock-real .rh-digest-list .date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        text-align: right;
+      }
+      .mock-real .rh-supporters h4 {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .mock-real .rh-supporters ul { list-style: none; }
+      .mock-real .rh-supporters li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .mock-real .rh-supporters li::before { content: "✦ "; color: var(--accent); }
+
+      /* Footer */
+      .mock-real .rh-footer {
+        padding: 24px 28px;
+        border-top: 1px solid var(--border);
+        display: flex; justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
 
-      /* 9 — Brick authority */
-      .v-brick {
-        --bg: #f4ecd8; --card: #fcf3df; --ink: #1c1916;
-        --muted: #88806b; --border: #d6cab0;
-        --accent: #7a2418; --accent-ink: #f4ecd8;
+      /* 11 — Plum & blush (full preview, image filter) */
+      .v-plum-blush {
+        --bg: #ebdfd8; --card: #ffffff; --ink: #1a1216;
+        --muted: #6b5560; --border: #d4c5bc;
+        --accent: #4a2433; --accent-ink: #ebdfd8;
+        --card-1: #4a2433;  /* plum-deep */
+        --card-2: #8aa078;  /* sage */
+        --card-3: #c89a3e;  /* ochre */
+        --card-4: #663e6a;  /* plum-light */
+        --card-5: #e8c4be;  /* blush */
+        --card-6: #2a1820;  /* plum-darkest */
+      }
+      .v-plum-blush .mock-real .rh-card-image img {
+        filter: hue-rotate(310deg) saturate(0.9) brightness(0.97);
       }
 
-      /* 10 — Slate + sienna (no pure black) */
-      .v-slate {
-        --bg: #efe7d4; --card: #f7eedc; --ink: #2a3038;
-        --muted: #7a7768; --border: #cfc5ab;
-        --accent: #a04a25; --accent-ink: #efe7d4;
+      /* 12 — Plum + sage (paper, sage accent, image filter) */
+      .v-plum-sage {
+        --bg: #fbf6f0; --card: #ffffff; --ink: #2a1820;
+        --muted: #8a6a78; --border: #ead8d0;
+        --accent: #5e7a48; --accent-ink: #ffffff;
+        --card-1: #4a2433;  /* plum-deep */
+        --card-2: #5e7a48;  /* sage-deep */
+        --card-3: #8aa078;  /* sage-light */
+        --card-4: #c89a3e;  /* ochre */
+        --card-5: #e8c4be;  /* blush */
+        --card-6: #2a1820;  /* plum-darkest */
+      }
+      .v-plum-sage .mock-real .rh-card-image img {
+        filter: hue-rotate(305deg) saturate(0.85) brightness(0.98);
+      }
+
+      /* 13 — Wine & sage (deeper red-anchor than plum) */
+      .v-wine-sage {
+        --bg: #f0e5d8; --card: #ffffff; --ink: #1c1010;
+        --muted: #7a6360; --border: #d8c5b3;
+        --accent: #6b1f1f; --accent-ink: #f0e5d8;
+        --card-1: #6b1f1f;  /* wine */
+        --card-2: #5e7a48;  /* sage-deep */
+        --card-3: #c89a3e;  /* ochre */
+        --card-4: #8aa078;  /* sage-light */
+        --card-5: #e8c4be;  /* blush */
+        --card-6: #2a1820;  /* plum-darkest */
+      }
+      .v-wine-sage .mock-real .rh-card-image img {
+        filter: hue-rotate(345deg) saturate(0.95) brightness(0.96);
+      }
+
+      /* 14 — Moss & blush (botanical, deep green primary) */
+      .v-moss-blush {
+        --bg: #ece8dd; --card: #ffffff; --ink: #1a1f15;
+        --muted: #6b7062; --border: #cdcfbc;
+        --accent: #3a4a30; --accent-ink: #ece8dd;
+        --card-1: #3a4a30;  /* moss-deep */
+        --card-2: #6e8856;  /* sage */
+        --card-3: #c89a3e;  /* ochre */
+        --card-4: #4a2433;  /* plum */
+        --card-5: #e8c4be;  /* blush */
+        --card-6: #1a1f15;  /* moss-darkest */
+      }
+      .v-moss-blush .mock-real .rh-card-image img {
+        filter: hue-rotate(115deg) saturate(0.7) brightness(0.95);
+      }
+
+      /* 15 — Indigo & blush (cooler primary, warm accent for humanity) */
+      .v-indigo-blush {
+        --bg: #f4ede4; --card: #ffffff; --ink: #131829;
+        --muted: #6a6e80; --border: #d8d2cc;
+        --accent: #2a3a6b; --accent-ink: #f4ede4;
+        --card-1: #2a3a6b;  /* indigo */
+        --card-2: #4a2433;  /* plum */
+        --card-3: #c89a3e;  /* ochre */
+        --card-4: #5e7a48;  /* sage */
+        --card-5: #e8c4be;  /* blush */
+        --card-6: #131829;  /* indigo-darkest */
+      }
+      .v-indigo-blush .mock-real .rh-card-image img {
+        filter: hue-rotate(215deg) saturate(0.85) brightness(0.95);
+      }
+
+      /* 16 — Midnight (DARK MODE — biggest swing, inverts the canvas) */
+      .v-midnight {
+        --bg: #14130f; --card: #1e1c18; --ink: #f0e9dc;
+        --muted: #8a8275; --border: #2c2924;
+        --accent: #f4c752; --accent-ink: #14130f;
+        --card-1: #c8a02c;  /* deep butter */
+        --card-2: #663e6a;  /* plum-light */
+        --card-3: #5e7a48;  /* sage-deep */
+        --card-4: #c8908a;  /* deeper blush (works on dark) */
+        --card-5: #8e6a2a;  /* dark ochre */
+        --card-6: #f0e9dc;  /* cream */
+      }
+      .v-midnight .mock-real .rh-card-image img {
+        filter: hue-rotate(28deg) saturate(0.9) brightness(0.85);
+      }
+      .v-midnight .mock-real .rh-card-tint { mix-blend-mode: overlay; opacity: 0.55; }
+      .v-midnight .mock-real .rh-cta { background: var(--card-2); color: var(--ink); }
+      .v-midnight .mock-real .rh-cta-btn { border-color: var(--ink); }
+      .v-midnight .mock-real .rh-newsletter { color: var(--accent-ink); }
+
+      /* 17 — Riso punk (HIGH CONTRAST — pure white, pure black, screaming magenta) */
+      .v-riso-punk {
+        --bg: #ffffff; --card: #ffffff; --ink: #0a0a0a;
+        --muted: #555555; --border: #0a0a0a;
+        --accent: #e6196e; --accent-ink: #ffffff;
+        --card-1: #e6196e;  /* riso magenta */
+        --card-2: #0a0a0a;  /* pure black */
+        --card-3: #f4d800;  /* lemon yellow */
+        --card-4: #1f4ae6;  /* riso cobalt */
+        --card-5: #f0d6d0;  /* blush soft */
+        --card-6: #2c8a3a;  /* riso green */
+      }
+      .v-riso-punk .mock-real .rh-card-image img {
+        filter: hue-rotate(305deg) saturate(1.25) contrast(1.1);
+      }
+      /* Sharp borders, boxy cards — punk-editorial energy */
+      .v-riso-punk .mock-real .rh-card { border-width: 2px; }
+      .v-riso-punk .mock-real .rh-header { border-bottom-width: 2px; }
+      .v-riso-punk .mock-real .rh-section { border-top-width: 2px; }
+      .v-riso-punk .mock-real .rh-footer { border-top-width: 2px; }
+
+      /* 18 — Atelier (COOL MONOCHROME — warm-gray paper, deep teal singular accent) */
+      .v-atelier {
+        --bg: #ebe8e3; --card: #ffffff; --ink: #181a1c;
+        --muted: #6e6e6c; --border: #c8c5bf;
+        --accent: #1d4548; --accent-ink: #ebe8e3;
+        --card-1: #1d4548;  /* deep teal */
+        --card-2: #2c3034;  /* cool charcoal */
+        --card-3: #b89a96;  /* dusty rose (the only warm note) */
+        --card-4: #6e8884;  /* cool sage */
+        --card-5: #d8d4cd;  /* warm gray */
+        --card-6: #14242b;  /* dark navy */
+      }
+      .v-atelier .mock-real .rh-card-image img {
+        filter: hue-rotate(155deg) saturate(0.55) brightness(0.92);
       }
     </style>
   </head>
   <body>
     <div class="page-header">
-      <h1>2389 color mockups</h1>
+      <h1>2389 — full-site palette previews</h1>
       <p>
-        <strong>This is a palette exploration, not a redesign.</strong>
-        Goal: move the site away from cream-and-orange (Claude-adjacent, "AI taste" cliché)
-        while keeping the existing blog illustrations untouched.
-        Strategy: keep cream + ink, let the illustrations carry the orange,
-        shift the site accent to a complementary color.
-        Real blog hero images embedded for context. Body copy and stats are placeholder.
+        Goal: move the site away from cream-and-orange (the Claude-adjacent
+        "AI taste" cliché) while keeping the editorial / research-paper feel.
+        Each variant below mirrors the actual <code>home.html</code> in render
+        order — video hero, dark hero-CTA, agent ticker, products carousel
+        with Skill/Tool/Platform · Live/Beta/Alpha badges, shop grid,
+        4-card blog grid, newsletter band, digest + supporters split.
+        The card image tints use a Fringe-derived 6-color palette
+        (replaces today's <code>[#bf4a24, #2d5a4a, #4a3d6e, #6e4a3d, #3d5a6e, #5a3d4a]</code>),
+        and a CSS hue-rotate filter is applied to the post images themselves so
+        the orange-on-cream illustrations are visibly recolored to match the new accent.
       </p>
     </div>
 
-    <!-- =================================================
-         Reusable mock body — content same for every variant
-         ================================================= -->
 
-    <!-- 0 CURRENT (reference) -->
+    <!-- 11 PLUM & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">0 — current</span>
-        <span class="desc">cream paper · ink · burnt orange (Claude-adjacent)</span>
+        <span class="name">11 — plum & blush · full preview</span>
+        <span class="desc">pink-cream bg · ink · plum CTA · 6-color card palette (plum, sage, ochre, plum-light, blush, plum-dark) · post images recolored via hue-rotate.</span>
         <span class="swatches">
-          <span class="sw" style="background:#f8f5f0"></span>
-          <span class="sw" style="background:#1a1816"></span>
-          <span class="sw" style="background:#bf4a24"></span>
-          <span class="sw" style="background:#d8d4ce"></span>
+          <span class="sw" style="background:#ebdfd8"></span>
+          <span class="sw" style="background:#4a2433"></span>
+          <span class="sw" style="background:#8aa078"></span>
+          <span class="sw" style="background:#c89a3e"></span>
+          <span class="sw" style="background:#663e6a"></span>
+          <span class="sw" style="background:#e8c4be"></span>
         </span>
       </div>
-      <div class="mock v-current">
-        <nav class="nav">
-          <div class="logo">2389</div>
-          <ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul>
-          <div class="spacer"></div>
-          <a class="cta">work with us</a>
-        </nav>
-        <div class="hero">
-          <div class="eyebrow">2389 / research × product</div>
-          <h2>Agents that <em>conspire with you</em>, not against you.</h2>
-          <div class="row">
-            <a class="btn">See what we ship →</a>
-            <a class="btn btn--accent">Subscribe</a>
-            <a class="btn btn--ghost">Read the digest</a>
+      <div class="mock mock-real v-plum-blush">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
           </div>
         </div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section">
-          <h3>From the blog <a>view all →</a></h3>
-          <div class="blog-grid">
-            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/simmer/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--skill">Skill</span>
+                  <span class="rh-badge rh-badge--live">Live</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Simmer</h3>
+                <p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/word-compiler/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--platform">Platform</span>
+                  <span class="rh-badge rh-badge--beta">Beta</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Word Compiler</h3>
+                <p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--tool">Tool</span>
+                  <span class="rh-badge rh-badge--alpha">Alpha</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Dippin Lang</h3>
+                <p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt="">
+                <div class="rh-card-tint"></div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Shop</span>
+                <h3>2389 Mug</h3>
+                <span class="rh-shop-price">$24</span>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt="">
+                <div class="rh-card-tint"></div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Shop</span>
+                <h3>Field Notebook (set of 3)</h3>
+                <span class="rh-shop-price">$32</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul>
+                <li>Brooklyn Public Library</li>
+                <li>Recurse Center</li>
+                <li>Fly.io</li>
+                <li>Ladybird</li>
+                <li>Local::Conduit</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="rh-footer">
+          <span>© 2389 · brooklyn / oakland</span>
+          <span>hello@2389.ai</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 12 PLUM + SAGE — REALISTIC FULL SITE PREVIEW -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">12 — plum + sage · full preview</span>
+        <span class="desc">paper bg · plum ink (not pure black) · sage CTA accent · plum-anchored card palette · post images recolored.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#fbf6f0"></span>
+          <span class="sw" style="background:#2a1820"></span>
+          <span class="sw" style="background:#5e7a48"></span>
+          <span class="sw" style="background:#4a2433"></span>
+          <span class="sw" style="background:#c89a3e"></span>
+          <span class="sw" style="background:#e8c4be"></span>
+        </span>
+      </div>
+      <div class="mock mock-real v-plum-sage">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
           </div>
         </div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/simmer/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--skill">Skill</span>
+                  <span class="rh-badge rh-badge--live">Live</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Simmer</h3>
+                <p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/word-compiler/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--platform">Platform</span>
+                  <span class="rh-badge rh-badge--beta">Beta</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Word Compiler</h3>
+                <p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt="">
+                <div class="rh-card-tint"></div>
+                <div class="rh-badges">
+                  <span class="rh-badge rh-badge--tool">Tool</span>
+                  <span class="rh-badge rh-badge--alpha">Alpha</span>
+                </div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Product</span>
+                <h3>Dippin Lang</h3>
+                <p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt="">
+                <div class="rh-card-tint"></div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Shop</span>
+                <h3>2389 Mug</h3>
+                <span class="rh-shop-price">$24</span>
+              </div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image">
+                <img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt="">
+                <div class="rh-card-tint"></div>
+              </div>
+              <div class="rh-card-info">
+                <span class="rh-card-type">Shop</span>
+                <h3>Field Notebook (set of 3)</h3>
+                <span class="rh-shop-price">$32</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul>
+                <li>Brooklyn Public Library</li>
+                <li>Recurse Center</li>
+                <li>Fly.io</li>
+                <li>Ladybird</li>
+                <li>Local::Conduit</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="rh-footer">
+          <span>© 2389 · brooklyn / oakland</span>
+          <span>hello@2389.ai</span>
+        </footer>
       </div>
     </section>
 
-    <!-- 1 MANILA + NAVY -->
+    <!-- 13 WINE & SAGE — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">1 — manila + navy</span>
-        <span class="desc">kraft cream · ink · deep navy. Editorial, nautical, classic warm/cool pairing.</span>
+        <span class="name">13 — wine & sage · full preview</span>
+        <span class="desc">oat cream · wine red primary · sage + ochre on cards. Deeper / more red than plum — Italian editorial, less purple-leaning. Post images filtered toward burgundy.</span>
         <span class="swatches">
-          <span class="sw" style="background:#ece2c8"></span>
-          <span class="sw" style="background:#15140f"></span>
-          <span class="sw" style="background:#1d2d4a"></span>
-          <span class="sw" style="background:#c9bfa3"></span>
-        </span>
-      </div>
-      <div class="mock v-manila">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
-      </div>
-    </section>
-
-    <!-- 2 LIBRARY GREEN -->
-    <section class="variant">
-      <div class="variant-label">
-        <span class="name">2 — library green</span>
-        <span class="desc">old-book cream · ink · bottle green. WPA / mid-century textbook.</span>
-        <span class="swatches">
-          <span class="sw" style="background:#ede5d2"></span>
-          <span class="sw" style="background:#181614"></span>
-          <span class="sw" style="background:#1c3a2c"></span>
-          <span class="sw" style="background:#cdc4ad"></span>
-        </span>
-      </div>
-      <div class="mock v-library">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
-      </div>
-    </section>
-
-    <!-- 3 FIELD NOTEBOOK + OXBLOOD -->
-    <section class="variant">
-      <div class="variant-label">
-        <span class="name">3 — field notebook + oxblood</span>
-        <span class="desc">graph cream · ink · oxblood. Field journal / Moleskine.</span>
-        <span class="swatches">
-          <span class="sw" style="background:#f0eada"></span>
-          <span class="sw" style="background:#15130f"></span>
+          <span class="sw" style="background:#f0e5d8"></span>
           <span class="sw" style="background:#6b1f1f"></span>
-          <span class="sw" style="background:#d4ccb4"></span>
+          <span class="sw" style="background:#5e7a48"></span>
+          <span class="sw" style="background:#c89a3e"></span>
+          <span class="sw" style="background:#8aa078"></span>
+          <span class="sw" style="background:#e8c4be"></span>
         </span>
       </div>
-      <div class="mock v-notebook">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      <div class="mock mock-real v-wine-sage">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-2)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
       </div>
     </section>
 
-    <!-- 4 PURE LETTERPRESS -->
+    <!-- 14 MOSS & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">4 — pure letterpress</span>
-        <span class="desc">cream · ink · NO color accent. Illustrations carry all the color. Maximum restraint.</span>
+        <span class="name">14 — moss & blush · full preview</span>
+        <span class="desc">oat-paper bg · deep moss green primary · blush + ochre on cards. Botanical / herbarium feel. Post images filter pulls orange toward green — most dramatic recolor of the set.</span>
         <span class="swatches">
-          <span class="sw" style="background:#f2ead4"></span>
-          <span class="sw" style="background:#14120c"></span>
-          <span class="sw" style="background:#14120c"></span>
-          <span class="sw" style="background:#d3c9ad"></span>
+          <span class="sw" style="background:#ece8dd"></span>
+          <span class="sw" style="background:#3a4a30"></span>
+          <span class="sw" style="background:#6e8856"></span>
+          <span class="sw" style="background:#c89a3e"></span>
+          <span class="sw" style="background:#4a2433"></span>
+          <span class="sw" style="background:#e8c4be"></span>
         </span>
       </div>
-      <div class="mock v-letterpress">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      <div class="mock mock-real v-moss-blush">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-2)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
       </div>
     </section>
 
-    <!-- 5 WORKSHOP BLUEPRINT -->
+    <!-- 15 INDIGO & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">5 — workshop blueprint</span>
-        <span class="desc">toasted cream · ink · cobalt. Engineering schematic, dieline.</span>
+        <span class="name">15 — indigo & blush · full preview</span>
+        <span class="desc">paper · deep indigo primary · blush + plum + sage on cards. Cooler-leaning anchor balanced by warm pink details. Post images filtered toward blue/indigo for a midnight-edition look.</span>
         <span class="swatches">
-          <span class="sw" style="background:#ebdfc0"></span>
-          <span class="sw" style="background:#1c1814"></span>
-          <span class="sw" style="background:#1a3a8a"></span>
-          <span class="sw" style="background:#c5b893"></span>
+          <span class="sw" style="background:#f4ede4"></span>
+          <span class="sw" style="background:#2a3a6b"></span>
+          <span class="sw" style="background:#4a2433"></span>
+          <span class="sw" style="background:#c89a3e"></span>
+          <span class="sw" style="background:#5e7a48"></span>
+          <span class="sw" style="background:#e8c4be"></span>
         </span>
       </div>
-      <div class="mock v-workshop">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      <div class="mock mock-real v-indigo-blush">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-2)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
       </div>
     </section>
 
-    <!-- 6 RISO ZINE + MAGENTA -->
+    <div class="page-header" style="padding: 48px 32px 8px">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 18px;">More distinct directions ↓</h2>
+      <p>The set above all lives in the Fringe family (light bg + warm earthy palette). Below: three palettes that deliberately swing further apart — dark canvas, riso-zine punk, cool gallery monochrome.</p>
+    </div>
+
+    <!-- 16 MIDNIGHT — DARK MODE -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">6 — riso zine + magenta</span>
-        <span class="desc">cream · ink · riso magenta. Zine / print-club energy. Pink + orange = unexpected.</span>
+        <span class="name">16 — midnight · full preview</span>
+        <span class="desc">DARK MODE: charcoal bg · warm cream text · butter accent · plum/sage/blush cards. Inverts the whole canvas — fully different from any light-bg variant.</span>
         <span class="swatches">
-          <span class="sw" style="background:#f3eada"></span>
-          <span class="sw" style="background:#232020"></span>
-          <span class="sw" style="background:#d63f7a"></span>
-          <span class="sw" style="background:#d3c9b3"></span>
+          <span class="sw" style="background:#14130f"></span>
+          <span class="sw" style="background:#f0e9dc"></span>
+          <span class="sw" style="background:#f4c752"></span>
+          <span class="sw" style="background:#663e6a"></span>
+          <span class="sw" style="background:#5e7a48"></span>
+          <span class="sw" style="background:#c8908a"></span>
         </span>
       </div>
-      <div class="mock v-riso">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      <div class="mock mock-real v-midnight">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-2)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
       </div>
     </section>
 
-    <!-- 7 ALMANAC TEAL -->
+    <!-- 17 RISO PUNK — HIGH CONTRAST -->
     <section class="variant">
       <div class="variant-label">
-        <span class="name">7 — almanac teal</span>
-        <span class="desc">sand · ink · deep teal. Old encyclopedia / farmer's almanac.</span>
+        <span class="name">17 — riso punk · full preview</span>
+        <span class="desc">HIGH CONTRAST: pure white · pure black · screaming riso magenta + cobalt + lemon. Zine / print-club energy. Sharp 2px borders. Distinctly NOT editorial-warm.</span>
         <span class="swatches">
-          <span class="sw" style="background:#ece2cc"></span>
-          <span class="sw" style="background:#18171a"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <span class="sw" style="background:#0a0a0a"></span>
+          <span class="sw" style="background:#e6196e"></span>
+          <span class="sw" style="background:#1f4ae6"></span>
+          <span class="sw" style="background:#f4d800"></span>
+          <span class="sw" style="background:#2c8a3a"></span>
+        </span>
+      </div>
+      <div class="mock mock-real v-riso-punk">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-6)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-6)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
+      </div>
+    </section>
+
+    <!-- 18 ATELIER — COOL MONOCHROME -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">18 — atelier · full preview</span>
+        <span class="desc">COOL MONOCHROME: warm-gray paper · cool charcoal · single deep-teal accent · dusty rose as the only warm note. Gallery / atelier / fashion editorial. No cream, no warm-AI taste anywhere.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#ebe8e3"></span>
+          <span class="sw" style="background:#181a1c"></span>
           <span class="sw" style="background:#1d4548"></span>
-          <span class="sw" style="background:#cdc09f"></span>
+          <span class="sw" style="background:#2c3034"></span>
+          <span class="sw" style="background:#b89a96"></span>
+          <span class="sw" style="background:#6e8884"></span>
         </span>
       </div>
-      <div class="mock v-almanac">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
-      </div>
-    </section>
-
-    <!-- 8 MUSTARD -->
-    <section class="variant">
-      <div class="variant-label">
-        <span class="name">8 — mustard primary</span>
-        <span class="desc">cream · ink · mustard yellow. Same warm family as orange but yellow-shifted.</span>
-        <span class="swatches">
-          <span class="sw" style="background:#f0e6cc"></span>
-          <span class="sw" style="background:#181612"></span>
-          <span class="sw" style="background:#b8941e"></span>
-          <span class="sw" style="background:#d2c4a2"></span>
-        </span>
-      </div>
-      <div class="mock v-mustard">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
-      </div>
-    </section>
-
-    <!-- 9 BRICK -->
-    <section class="variant">
-      <div class="variant-label">
-        <span class="name">9 — brick authority</span>
-        <span class="desc">warm white · ink · brick red. Deeper than the illustration orange — site grounds, illos pop.</span>
-        <span class="swatches">
-          <span class="sw" style="background:#f4ecd8"></span>
-          <span class="sw" style="background:#1c1916"></span>
-          <span class="sw" style="background:#7a2418"></span>
-          <span class="sw" style="background:#d6cab0"></span>
-        </span>
-      </div>
-      <div class="mock v-brick">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
-      </div>
-    </section>
-
-    <!-- 10 SLATE + SIENNA -->
-    <section class="variant">
-      <div class="variant-label">
-        <span class="name">10 — slate + sienna (no pure black)</span>
-        <span class="desc">cream · slate-gray text (not black) · sienna accent. Softer overall, less stark.</span>
-        <span class="swatches">
-          <span class="sw" style="background:#efe7d4"></span>
-          <span class="sw" style="background:#2a3038"></span>
-          <span class="sw" style="background:#a04a25"></span>
-          <span class="sw" style="background:#cfc5ab"></span>
-        </span>
-      </div>
-      <div class="mock v-slate">
-        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
-        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
-        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
-        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
-          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
-        </div></div>
-        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      <div class="mock mock-real v-atelier">
+        <header class="rh-header">
+          <div class="rh-logo">2389</div>
+          <nav class="rh-nav"><a>research</a><a>products</a><a>shop</a><a>blog</a><a>digest</a><a>team</a><a>work with us</a></nav>
+          <div class="rh-theme-toggle"></div>
+        </header>
+        <div class="rh-video">video hero · /videos/movie-no-branding.mp4</div>
+        <div class="rh-cta">
+          <span class="rh-cta-label">2389 Research</span>
+          <p class="rh-cta-body">We're building AI that does the dishes while you do what matters — agents that live on your machine, know your context, and carry out your intentions without phoning home to justify their existence. No one is mining your half-finished ideas to train the next product that competes with you. What could you build if your AI kept your secrets?</p>
+          <div class="rh-cta-actions">
+            <a class="rh-cta-btn rh-cta-btn--primary">Get Early Access</a>
+            <a class="rh-cta-btn rh-cta-btn--secondary">Read Our Research →</a>
+          </div>
+        </div>
+        <div class="rh-ticker">
+          <span class="rh-ticker-tag">● AGENT-FEED</span><span>simmer launched</span><span>·</span><span>ish v0.2 deployed</span><span>·</span><span>word-compiler in beta</span><span>·</span><span>cookoff results posted</span><span>·</span><span>digest #34 out</span><span>·</span><span class="rh-ticker-tag">● AGENT-FEED</span><span>deliberation skill v1.1</span><span>·</span><span>simmer launched</span>
+        </div>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Products</h2><a>view all →</a></header>
+          <div class="rh-products">
+            <article class="rh-card" style="--card-color: var(--card-1)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--skill">Skill</span><span class="rh-badge rh-badge--live">Live</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Simmer</h3><p class="rh-card-excerpt">Iterative refinement loop — judge feedback against your own criteria, on any artifact.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-2)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--platform">Platform</span><span class="rh-badge rh-badge--beta">Beta</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Word Compiler</h3><p class="rh-card-excerpt">An internet-native research system that compiles knowledge from the open web.</p></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-4)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div>
+                <div class="rh-badges"><span class="rh-badge rh-badge--tool">Tool</span><span class="rh-badge rh-badge--alpha">Alpha</span></div>
+              </div>
+              <div class="rh-card-info"><span class="rh-card-type">Product</span><h3>Dippin Lang</h3><p class="rh-card-excerpt">A language for AI pipelines — declarative, composable, fast.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Shop</h2><a>view all →</a></header>
+          <div class="rh-shop">
+            <article class="rh-card" style="--card-color: var(--card-3)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/we-turned-a-3d-printer-into-an-ai-portrait-artist/0-image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>2389 Mug</h3><span class="rh-shop-price">$24</span></div>
+            </article>
+            <article class="rh-card" style="--card-color: var(--card-5)">
+              <div class="rh-card-image"><img src="https://2389.ai/posts/agents-discover-subtweeting-solve-problems-faster/image.png" alt=""><div class="rh-card-tint"></div></div>
+              <div class="rh-card-info"><span class="rh-card-type">Shop</span><h3>Field Notebook (set of 3)</h3><span class="rh-shop-price">$32</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="rh-section">
+          <header class="rh-section-header"><h2>Blog</h2><a>view all →</a></header>
+          <div class="rh-blog">
+            <article class="rh-card" style="--card-color: var(--card-1)"><div class="rh-card-image"><img src="https://2389.ai/posts/cookoff-same-spec-different-code/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Cookoff: same spec, different code</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-2)"><div class="rh-card-image"><img src="https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Essay</span><h3>Why we built a language for AI pipelines</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-3)"><div class="rh-card-image"><img src="https://2389.ai/posts/word-compiler/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Research</span><h3>Word compiler: an internet-native research system</h3><span class="rh-card-meta">Apr 2026</span></div></article>
+            <article class="rh-card" style="--card-color: var(--card-4)"><div class="rh-card-image"><img src="https://2389.ai/posts/simmer/image.png" alt=""><div class="rh-card-tint"></div></div><div class="rh-card-info"><span class="rh-card-type">Skill</span><h3>Simmer: iterative artifact refinement</h3><span class="rh-card-meta">Mar 2026</span></div></article>
+          </div>
+        </section>
+        <div class="rh-newsletter">
+          <h3>The 2389 Digest</h3>
+          <p>Weekly: what we're building, what we broke, what the agents found.</p>
+          <form><input placeholder="email@domain.com"><button>Subscribe</button></form>
+        </div>
+        <section class="rh-section">
+          <div class="rh-split">
+            <div>
+              <header class="rh-section-header"><h2>Digest</h2><a>view all →</a></header>
+              <ul class="rh-digest-list">
+                <li><span class="src">Hacker News</span><span class="title">Show HN: a CLI that runs on your home Wi-Fi only, no cloud calls</span><span class="date">Apr 27</span></li>
+                <li><span class="src">arXiv</span><span class="title">"Agents that conspire": multi-agent reflection in long-horizon tasks</span><span class="date">Apr 24</span></li>
+                <li><span class="src">Substack</span><span class="title">The dark factory is a dotfile — bring your own infra</span><span class="date">Apr 21</span></li>
+                <li><span class="src">2389</span><span class="title">Why we built a language for AI pipelines</span><span class="date">Apr 14</span></li>
+                <li><span class="src">Hacker News</span><span class="title">Cookoff: parallel implementations from the same spec</span><span class="date">Apr 07</span></li>
+              </ul>
+            </div>
+            <aside class="rh-supporters">
+              <h4>Supporters</h4>
+              <ul><li>Brooklyn Public Library</li><li>Recurse Center</li><li>Fly.io</li><li>Ladybird</li><li>Local::Conduit</li></ul>
+            </aside>
+          </div>
+        </section>
+        <footer class="rh-footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></footer>
       </div>
     </section>
 
