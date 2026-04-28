@@ -35,10 +35,33 @@
         overflow: hidden;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       }
+      .variant {
+        position: relative;
+      }
+      .variant-num {
+        position: absolute;
+        top: -28px;
+        left: -28px;
+        z-index: 10;
+        background: #ffea00;
+        color: #111;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 48px;
+        letter-spacing: -0.04em;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        border: 4px solid #111;
+      }
       .variant-label {
         background: #111;
         color: #fff;
-        padding: 14px 24px;
+        padding: 18px 24px 18px 96px;
         font-family: "JetBrains Mono", monospace;
         font-size: 12px;
         letter-spacing: 0.05em;
@@ -48,13 +71,27 @@
         align-items: center;
         flex-wrap: wrap;
       }
-      .variant-label .name { font-weight: 700; font-size: 13px; }
-      .variant-label .desc { opacity: 0.7; }
+      .variant-label .name {
+        font-weight: 700;
+        font-size: 18px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-family: "Outfit", sans-serif;
+      }
+      .variant-label .desc { opacity: 0.7; flex: 1; min-width: 280px; }
       .variant-label .swatches { display: flex; gap: 6px; margin-left: auto; }
       .variant-label .sw {
-        width: 18px; height: 18px;
+        width: 22px; height: 22px;
         border-radius: 4px;
         border: 1px solid rgba(255,255,255,0.15);
+      }
+      @media (max-width: 720px) {
+        .variant-num {
+          width: 64px; height: 64px;
+          font-size: 32px;
+          top: -20px; left: -10px;
+        }
+        .variant-label { padding-left: 64px; }
       }
 
       /* mock site frame */
@@ -711,8 +748,9 @@
 
     <!-- 11 PLUM & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
+      <div class="variant-num">11</div>
       <div class="variant-label">
-        <span class="name">11 — plum & blush · full preview</span>
+        <span class="name">plum &amp; blush · full preview</span>
         <span class="desc">pink-cream bg · ink · plum CTA · 6-color card palette (plum, sage, ochre, plum-light, blush, plum-dark) · post images recolored via hue-rotate.</span>
         <span class="swatches">
           <span class="sw" style="background:#ebdfd8"></span>
@@ -886,8 +924,9 @@
 
     <!-- 12 PLUM + SAGE — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
+      <div class="variant-num">12</div>
       <div class="variant-label">
-        <span class="name">12 — plum + sage · full preview</span>
+        <span class="name">plum + sage · full preview</span>
         <span class="desc">paper bg · plum ink (not pure black) · sage CTA accent · plum-anchored card palette · post images recolored.</span>
         <span class="swatches">
           <span class="sw" style="background:#fbf6f0"></span>
@@ -1061,8 +1100,9 @@
 
     <!-- 13 WINE & SAGE — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
+      <div class="variant-num">13</div>
       <div class="variant-label">
-        <span class="name">13 — wine & sage · full preview</span>
+        <span class="name">wine &amp; sage · full preview</span>
         <span class="desc">oat cream · wine red primary · sage + ochre on cards. Deeper / more red than plum — Italian editorial, less purple-leaning. Post images filtered toward burgundy.</span>
         <span class="swatches">
           <span class="sw" style="background:#f0e5d8"></span>
@@ -1165,8 +1205,9 @@
 
     <!-- 14 MOSS & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
+      <div class="variant-num">14</div>
       <div class="variant-label">
-        <span class="name">14 — moss & blush · full preview</span>
+        <span class="name">moss &amp; blush · full preview</span>
         <span class="desc">oat-paper bg · deep moss green primary · blush + ochre on cards. Botanical / herbarium feel. Post images filter pulls orange toward green — most dramatic recolor of the set.</span>
         <span class="swatches">
           <span class="sw" style="background:#ece8dd"></span>
@@ -1269,8 +1310,9 @@
 
     <!-- 15 INDIGO & BLUSH — REALISTIC FULL SITE PREVIEW -->
     <section class="variant">
+      <div class="variant-num">15</div>
       <div class="variant-label">
-        <span class="name">15 — indigo & blush · full preview</span>
+        <span class="name">indigo &amp; blush · full preview</span>
         <span class="desc">paper · deep indigo primary · blush + plum + sage on cards. Cooler-leaning anchor balanced by warm pink details. Post images filtered toward blue/indigo for a midnight-edition look.</span>
         <span class="swatches">
           <span class="sw" style="background:#f4ede4"></span>
@@ -1378,8 +1420,9 @@
 
     <!-- 16 MIDNIGHT — DARK MODE -->
     <section class="variant">
+      <div class="variant-num">16</div>
       <div class="variant-label">
-        <span class="name">16 — midnight · full preview</span>
+        <span class="name">midnight · full preview</span>
         <span class="desc">DARK MODE: charcoal bg · warm cream text · butter accent · plum/sage/blush cards. Inverts the whole canvas — fully different from any light-bg variant.</span>
         <span class="swatches">
           <span class="sw" style="background:#14130f"></span>
@@ -1482,8 +1525,9 @@
 
     <!-- 17 RISO PUNK — HIGH CONTRAST -->
     <section class="variant">
+      <div class="variant-num">17</div>
       <div class="variant-label">
-        <span class="name">17 — riso punk · full preview</span>
+        <span class="name">riso punk · full preview</span>
         <span class="desc">HIGH CONTRAST: pure white · pure black · screaming riso magenta + cobalt + lemon. Zine / print-club energy. Sharp 2px borders. Distinctly NOT editorial-warm.</span>
         <span class="swatches">
           <span class="sw" style="background:#ffffff"></span>
@@ -1586,8 +1630,9 @@
 
     <!-- 18 ATELIER — COOL MONOCHROME -->
     <section class="variant">
+      <div class="variant-num">18</div>
       <div class="variant-label">
-        <span class="name">18 — atelier · full preview</span>
+        <span class="name">atelier · full preview</span>
         <span class="desc">COOL MONOCHROME: warm-gray paper · cool charcoal · single deep-teal accent · dusty rose as the only warm note. Gallery / atelier / fashion editorial. No cream, no warm-AI taste anywhere.</span>
         <span class="swatches">
           <span class="sw" style="background:#ebe8e3"></span>
