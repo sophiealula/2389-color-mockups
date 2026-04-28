@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2389 — Color Mockups v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        background: #1d1d1d;
+        color: #fff;
+      }
+      .page-header { max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; }
+      .page-header h1 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        letter-spacing: -0.02em;
+      }
+      .page-header p { opacity: 0.7; margin-top: 8px; max-width: 720px; }
+
+      .variant {
+        margin: 28px auto;
+        max-width: 1200px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+      .variant-label {
+        background: #111;
+        color: #fff;
+        padding: 14px 24px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .variant-label .name { font-weight: 700; font-size: 13px; }
+      .variant-label .desc { opacity: 0.7; }
+      .variant-label .swatches { display: flex; gap: 6px; margin-left: auto; }
+      .variant-label .sw {
+        width: 18px; height: 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+
+      /* mock site frame */
+      .mock {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+      }
+      .mock a { color: inherit; text-decoration: none; }
+
+      .mock .nav {
+        display: flex; align-items: center; gap: 28px;
+        padding: 18px 36px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+      .mock .nav .logo {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .mock .nav ul { list-style: none; display: flex; gap: 22px; margin-left: 8px; }
+      .mock .nav .spacer { flex: 1; }
+      .mock .nav .cta {
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+
+      .mock .hero { padding: 56px 36px 32px; }
+      .mock .hero .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .mock .hero h2 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        max-width: 880px;
+      }
+      .mock .hero h2 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .mock .hero .row { margin-top: 28px; display: flex; gap: 14px; align-items: center; }
+      .mock .hero .btn {
+        background: var(--ink);
+        color: var(--bg);
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .mock .hero .btn--accent {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .mock .hero .btn--ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+
+      .mock .blog-section { padding: 28px 36px 48px; }
+      .mock .blog-section h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .mock .blog-section h3 a {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .mock .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .mock .blog-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .mock .blog-card .img {
+        aspect-ratio: 1 / 1;
+        background-size: cover;
+        background-position: center;
+        background-color: #ece4d0;
+        border-bottom: 1px solid var(--border);
+      }
+      .mock .blog-card .body { padding: 16px; }
+      .mock .blog-card .date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .mock .blog-card h4 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        margin: 6px 0 6px;
+        line-height: 1.2;
+      }
+      .mock .blog-card .tag {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .mock .strip {
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 14px 36px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .mock .footer {
+        padding: 28px 36px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* =========================================================
+         PALETTES
+         ========================================================= */
+
+      /* 0 — current (reference) */
+      .v-current {
+        --bg: #f8f5f0; --card: #ffffff; --ink: #1a1816;
+        --muted: #9a948c; --border: #d8d4ce;
+        --accent: #bf4a24; --accent-ink: #f8f5f0;
+      }
+
+      /* 1 — Manila + navy */
+      .v-manila {
+        --bg: #ece2c8; --card: #f4ecd6; --ink: #15140f;
+        --muted: #7a7464; --border: #c9bfa3;
+        --accent: #1d2d4a; --accent-ink: #ece2c8;
+      }
+
+      /* 2 — Library green */
+      .v-library {
+        --bg: #ede5d2; --card: #f6efde; --ink: #181614;
+        --muted: #807866; --border: #cdc4ad;
+        --accent: #1c3a2c; --accent-ink: #ede5d2;
+      }
+
+      /* 3 — Field notebook + oxblood */
+      .v-notebook {
+        --bg: #f0eada; --card: #f8f3e3; --ink: #15130f;
+        --muted: #857d6a; --border: #d4ccb4;
+        --accent: #6b1f1f; --accent-ink: #f0eada;
+      }
+
+      /* 4 — Pure letterpress (no color accent) */
+      .v-letterpress {
+        --bg: #f2ead4; --card: #faf3dd; --ink: #14120c;
+        --muted: #8a8270; --border: #d3c9ad;
+        --accent: #14120c; --accent-ink: #f2ead4;
+      }
+
+      /* 5 — Workshop blueprint */
+      .v-workshop {
+        --bg: #ebdfc0; --card: #f3e8c8; --ink: #1c1814;
+        --muted: #7a715a; --border: #c5b893;
+        --accent: #1a3a8a; --accent-ink: #ebdfc0;
+      }
+
+      /* 6 — Riso zine + magenta */
+      .v-riso {
+        --bg: #f3eada; --card: #faf2e0; --ink: #232020;
+        --muted: #8a8170; --border: #d3c9b3;
+        --accent: #d63f7a; --accent-ink: #f3eada;
+      }
+
+      /* 7 — Almanac teal */
+      .v-almanac {
+        --bg: #ece2cc; --card: #f4ebd5; --ink: #18171a;
+        --muted: #7e7660; --border: #cdc09f;
+        --accent: #1d4548; --accent-ink: #ece2cc;
+      }
+
+      /* 8 — Mustard primary */
+      .v-mustard {
+        --bg: #f0e6cc; --card: #f9efd5; --ink: #181612;
+        --muted: #847b62; --border: #d2c4a2;
+        --accent: #b8941e; --accent-ink: #181612;
+      }
+
+      /* 9 — Brick authority */
+      .v-brick {
+        --bg: #f4ecd8; --card: #fcf3df; --ink: #1c1916;
+        --muted: #88806b; --border: #d6cab0;
+        --accent: #7a2418; --accent-ink: #f4ecd8;
+      }
+
+      /* 10 — Slate + sienna (no pure black) */
+      .v-slate {
+        --bg: #efe7d4; --card: #f7eedc; --ink: #2a3038;
+        --muted: #7a7768; --border: #cfc5ab;
+        --accent: #a04a25; --accent-ink: #efe7d4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-header">
+      <h1>2389 color mockups</h1>
+      <p>
+        <strong>This is a palette exploration, not a redesign.</strong>
+        Goal: move the site away from cream-and-orange (Claude-adjacent, "AI taste" cliché)
+        while keeping the existing blog illustrations untouched.
+        Strategy: keep cream + ink, let the illustrations carry the orange,
+        shift the site accent to a complementary color.
+        Real blog hero images embedded for context. Body copy and stats are placeholder.
+      </p>
+    </div>
+
+    <!-- =================================================
+         Reusable mock body — content same for every variant
+         ================================================= -->
+
+    <!-- 0 CURRENT (reference) -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">0 — current</span>
+        <span class="desc">cream paper · ink · burnt orange (Claude-adjacent)</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f8f5f0"></span>
+          <span class="sw" style="background:#1a1816"></span>
+          <span class="sw" style="background:#bf4a24"></span>
+          <span class="sw" style="background:#d8d4ce"></span>
+        </span>
+      </div>
+      <div class="mock v-current">
+        <nav class="nav">
+          <div class="logo">2389</div>
+          <ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul>
+          <div class="spacer"></div>
+          <a class="cta">work with us</a>
+        </nav>
+        <div class="hero">
+          <div class="eyebrow">2389 / research × product</div>
+          <h2>Agents that <em>conspire with you</em>, not against you.</h2>
+          <div class="row">
+            <a class="btn">See what we ship →</a>
+            <a class="btn btn--accent">Subscribe</a>
+            <a class="btn btn--ghost">Read the digest</a>
+          </div>
+        </div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section">
+          <h3>From the blog <a>view all →</a></h3>
+          <div class="blog-grid">
+            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+            <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+          </div>
+        </div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 1 MANILA + NAVY -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">1 — manila + navy</span>
+        <span class="desc">kraft cream · ink · deep navy. Editorial, nautical, classic warm/cool pairing.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#ece2c8"></span>
+          <span class="sw" style="background:#15140f"></span>
+          <span class="sw" style="background:#1d2d4a"></span>
+          <span class="sw" style="background:#c9bfa3"></span>
+        </span>
+      </div>
+      <div class="mock v-manila">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 2 LIBRARY GREEN -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">2 — library green</span>
+        <span class="desc">old-book cream · ink · bottle green. WPA / mid-century textbook.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#ede5d2"></span>
+          <span class="sw" style="background:#181614"></span>
+          <span class="sw" style="background:#1c3a2c"></span>
+          <span class="sw" style="background:#cdc4ad"></span>
+        </span>
+      </div>
+      <div class="mock v-library">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 3 FIELD NOTEBOOK + OXBLOOD -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">3 — field notebook + oxblood</span>
+        <span class="desc">graph cream · ink · oxblood. Field journal / Moleskine.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f0eada"></span>
+          <span class="sw" style="background:#15130f"></span>
+          <span class="sw" style="background:#6b1f1f"></span>
+          <span class="sw" style="background:#d4ccb4"></span>
+        </span>
+      </div>
+      <div class="mock v-notebook">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 4 PURE LETTERPRESS -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">4 — pure letterpress</span>
+        <span class="desc">cream · ink · NO color accent. Illustrations carry all the color. Maximum restraint.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f2ead4"></span>
+          <span class="sw" style="background:#14120c"></span>
+          <span class="sw" style="background:#14120c"></span>
+          <span class="sw" style="background:#d3c9ad"></span>
+        </span>
+      </div>
+      <div class="mock v-letterpress">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 5 WORKSHOP BLUEPRINT -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">5 — workshop blueprint</span>
+        <span class="desc">toasted cream · ink · cobalt. Engineering schematic, dieline.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#ebdfc0"></span>
+          <span class="sw" style="background:#1c1814"></span>
+          <span class="sw" style="background:#1a3a8a"></span>
+          <span class="sw" style="background:#c5b893"></span>
+        </span>
+      </div>
+      <div class="mock v-workshop">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 6 RISO ZINE + MAGENTA -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">6 — riso zine + magenta</span>
+        <span class="desc">cream · ink · riso magenta. Zine / print-club energy. Pink + orange = unexpected.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f3eada"></span>
+          <span class="sw" style="background:#232020"></span>
+          <span class="sw" style="background:#d63f7a"></span>
+          <span class="sw" style="background:#d3c9b3"></span>
+        </span>
+      </div>
+      <div class="mock v-riso">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 7 ALMANAC TEAL -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">7 — almanac teal</span>
+        <span class="desc">sand · ink · deep teal. Old encyclopedia / farmer's almanac.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#ece2cc"></span>
+          <span class="sw" style="background:#18171a"></span>
+          <span class="sw" style="background:#1d4548"></span>
+          <span class="sw" style="background:#cdc09f"></span>
+        </span>
+      </div>
+      <div class="mock v-almanac">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 8 MUSTARD -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">8 — mustard primary</span>
+        <span class="desc">cream · ink · mustard yellow. Same warm family as orange but yellow-shifted.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f0e6cc"></span>
+          <span class="sw" style="background:#181612"></span>
+          <span class="sw" style="background:#b8941e"></span>
+          <span class="sw" style="background:#d2c4a2"></span>
+        </span>
+      </div>
+      <div class="mock v-mustard">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 9 BRICK -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">9 — brick authority</span>
+        <span class="desc">warm white · ink · brick red. Deeper than the illustration orange — site grounds, illos pop.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#f4ecd8"></span>
+          <span class="sw" style="background:#1c1916"></span>
+          <span class="sw" style="background:#7a2418"></span>
+          <span class="sw" style="background:#d6cab0"></span>
+        </span>
+      </div>
+      <div class="mock v-brick">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <!-- 10 SLATE + SIENNA -->
+    <section class="variant">
+      <div class="variant-label">
+        <span class="name">10 — slate + sienna (no pure black)</span>
+        <span class="desc">cream · slate-gray text (not black) · sienna accent. Softer overall, less stark.</span>
+        <span class="swatches">
+          <span class="sw" style="background:#efe7d4"></span>
+          <span class="sw" style="background:#2a3038"></span>
+          <span class="sw" style="background:#a04a25"></span>
+          <span class="sw" style="background:#cfc5ab"></span>
+        </span>
+      </div>
+      <div class="mock v-slate">
+        <nav class="nav"><div class="logo">2389</div><ul><li>products</li><li>shop</li><li>blog</li><li>digest</li></ul><div class="spacer"></div><a class="cta">work with us</a></nav>
+        <div class="hero"><div class="eyebrow">2389 / research × product</div><h2>Agents that <em>conspire with you</em>, not against you.</h2><div class="row"><a class="btn">See what we ship →</a><a class="btn btn--accent">Subscribe</a><a class="btn btn--ghost">Read the digest</a></div></div>
+        <div class="strip">◉ placeholder ticker · color mockup · final copy lives on the real site</div>
+        <div class="blog-section"><h3>From the blog <a>view all →</a></h3><div class="blog-grid">
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/cookoff-same-spec-different-code/image.png')"></div><div class="body"><div class="date">2026-04-21</div><h4>Cookoff: same spec, different code</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/why-we-built-a-language-for-ai-pipelines/image.png')"></div><div class="body"><div class="date">2026-04-14</div><h4>Why we built a language for AI pipelines</h4><span class="tag">essay</span></div></a>
+          <a class="blog-card"><div class="img" style="background-image:url('https://2389.ai/posts/word-compiler/image.png')"></div><div class="body"><div class="date">2026-04-07</div><h4>Word compiler: an internet-native research system</h4><span class="tag">research</span></div></a>
+        </div></div>
+        <div class="footer"><span>© 2389 · brooklyn / oakland</span><span>hello@2389.ai</span></div>
+      </div>
+    </section>
+
+    <div class="page-header" style="padding: 16px 32px 80px">
+      <p>tell me which one(s) and I'll wire it into tailwind.config.js + the SCSS theme.</p>
+    </div>
+  </body>
+</html>
